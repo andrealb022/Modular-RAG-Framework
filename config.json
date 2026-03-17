@@ -1,0 +1,26 @@
+{
+    "ui": {
+        "title": "RAG Chatbot",
+        "description": "### Welcome!\nI am a **RAG-powered chatbot**. Unlike standard AI, I have access to a specific **Knowledge Base**.\n\n**Instructions:** Please ask questions about the documents or data I've been trained on.\nI will retrieve the most relevant information to provide accurate, grounded answers."
+    },
+    "loader": {
+        "type": "pdf_directory",
+        "path": "./knowledgeBase"
+    },
+    "splitter": {
+        "type": "recursive_character",
+        "chunk_size": 700,
+        "chunk_overlap": 50
+    },
+    "vector_store": {
+        "type": "faiss",
+        "k": 3
+    },
+    "chat_model": {
+        "_comment": "You can choose also provider: langchain, and model_id: google_genai:gemini-2.5-flash-lite",
+        "provider": "hf",
+        "model_id": "Qwen/Qwen3-Coder-Next",
+        "max_tokens": 1000,
+        "temperature": 0.3
+    }
+}
